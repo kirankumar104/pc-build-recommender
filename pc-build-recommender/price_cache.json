@@ -1,0 +1,747 @@
+{
+  "Intel Core i3 8100": {
+    "price": 5798,
+    "rating": 3.0,
+    "time": 1774679914.1622531
+  },
+  "Intel Core i5 8400": {
+    "price": 7999,
+    "rating": 3.6,
+    "time": 1774679916.8337662
+  },
+  "Intel Core i5 8600K": {
+    "price": 6282,
+    "rating": 3.6,
+    "time": 1774679918.4721336
+  },
+  "Intel Core i7 8700K": {
+    "price": 6767,
+    "rating": 3.3,
+    "time": 1774679920.2995217
+  },
+  "Intel Core i9 9900K": {
+    "price": 33630,
+    "rating": 3.3,
+    "time": 1774679922.8715844
+  },
+  "Intel Core i3 10100": {
+    "price": 7201,
+    "rating": 3.6,
+    "time": 1774679924.5357475
+  },
+  "Intel Core i5 10400F": {
+    "price": 9990,
+    "rating": 3.6,
+    "time": 1774679925.9790094
+  },
+  "Intel Core i5 10600K": {
+    "price": 11940,
+    "rating": 3.9,
+    "time": 1774679927.5045676
+  },
+  "Intel Core i7 10700K": {
+    "price": 21000,
+    "rating": 3.6,
+    "time": 1774679929.1951406
+  },
+  "Intel Core i9 10900K": {
+    "price": 13550,
+    "rating": 3.3,
+    "time": 1774679931.2513356
+  },
+  "Intel Core i5 11400F": {
+    "price": 8900,
+    "rating": 3.0,
+    "time": 1774679932.9274006
+  },
+  "Intel Core i7 11700K": {
+    "price": 99999,
+    "rating": 3.0,
+    "time": 1774679934.8926551
+  },
+  "Intel Core i9 11900K": {
+    "price": 9875,
+    "rating": 3.6,
+    "time": 1774679936.8732047
+  },
+  "Intel Core i3 12100F": {
+    "price": 6700,
+    "rating": 3.0,
+    "time": 1774679938.8933408
+  },
+  "Intel Core i5 12400F": {
+    "price": 5499,
+    "rating": 3.0,
+    "time": 1774679940.4414625
+  },
+  "Intel Core i5 12600K": {
+    "price": 17550,
+    "rating": 3.0,
+    "time": 1774679942.5181248
+  },
+  "Intel Core i7 12700K": {
+    "price": 6499,
+    "rating": 3.6,
+    "time": 1774679944.3823378
+  },
+  "Intel Core i9 12900K": {
+    "price": 27000,
+    "rating": 3.3,
+    "time": 1774679946.0894656
+  },
+  "Intel Core i3 13100": {
+    "price": 7999,
+    "rating": 3.3,
+    "time": 1774679948.0579703
+  },
+  "Intel Core i5 13400F": {
+    "price": 12000,
+    "rating": 3.6,
+    "time": 1774679949.6321785
+  },
+  "Intel Core i5 13600K": {
+    "price": 5600,
+    "rating": 3.3,
+    "time": 1774679951.5139432
+  },
+  "Intel Core i7 13700K": {
+    "price": 26849,
+    "rating": 3.0,
+    "time": 1774679953.5208664
+  },
+  "Intel Core i9 13900K": {
+    "price": 43699,
+    "rating": 3.6,
+    "time": 1774679955.107355
+  },
+  "Intel Core i5 14400F": {
+    "price": 16109,
+    "rating": 3.3,
+    "time": 1774679956.45225
+  },
+  "Intel Core i5 14600K": {
+    "price": 23975,
+    "rating": 3.0,
+    "time": 1774679957.9974878
+  },
+  "Intel Core i7 14700K": {
+    "price": 25999,
+    "rating": 3.0,
+    "time": 1774679959.2688606
+  },
+  "Intel Core i9 14900K": {
+    "price": 49494,
+    "rating": 3.0,
+    "time": 1774679961.0268328
+  },
+  "AMD Ryzen 3 2200G": {
+    "price": 5999,
+    "rating": 3.6,
+    "time": 1774679962.2170708
+  },
+  "AMD Ryzen 5 2600": {
+    "price": 8840,
+    "rating": 3.6,
+    "time": 1774679963.583906
+  },
+  "AMD Ryzen 7 2700X": {
+    "price": 23511,
+    "rating": 3.3,
+    "time": 1774679964.646945
+  },
+  "AMD Ryzen 5 3600": {
+    "price": 8190,
+    "rating": 3.3,
+    "time": 1774679965.7960942
+  },
+  "AMD Ryzen 7 3700X": {
+    "price": 29000,
+    "rating": 3.0,
+    "time": 1774679966.8533201
+  },
+  "AMD Ryzen 9 3900X": {
+    "price": 17999,
+    "rating": 3.0,
+    "time": 1774679968.367071
+  },
+  "AMD Ryzen 5 4500": {
+    "price": 7349,
+    "rating": 3.0,
+    "time": 1774679969.8396368
+  },
+  "AMD Ryzen 5 5600": {
+    "price": 7490,
+    "rating": 3.3,
+    "time": 1774679970.9350438
+  },
+  "AMD Ryzen 5 5600X": {
+    "price": 13423,
+    "rating": 3.3,
+    "time": 1774679972.09806
+  },
+  "AMD Ryzen 7 5700G": {
+    "price": 20539,
+    "rating": 3.0,
+    "time": 1774679973.3223698
+  },
+  "AMD Ryzen 7 5800X": {
+    "price": 19900,
+    "rating": 3.3,
+    "time": 1774679974.6395383
+  },
+  "AMD Ryzen 9 5900X": {
+    "price": 18705,
+    "rating": 3.3,
+    "time": 1774679975.95221
+  },
+  "AMD Ryzen 9 5950X": {
+    "price": 26000,
+    "rating": 3.3,
+    "time": 1774679977.1955476
+  },
+  "AMD Ryzen 5 7600": {
+    "price": 18649,
+    "rating": 3.3,
+    "time": 1774679978.7066274
+  },
+  "AMD Ryzen 7 7700X": {
+    "price": 27985,
+    "rating": 3.0,
+    "time": 1774679980.2121053
+  },
+  "AMD Ryzen 9 7900X": {
+    "price": 35199,
+    "rating": 3.0,
+    "time": 1774679981.8065891
+  },
+  "AMD Ryzen 9 7950X": {
+    "price": 27000,
+    "rating": 3.3,
+    "time": 1774679983.8643677
+  },
+  "AMD Ryzen 5 8600G": {
+    "price": 19099,
+    "rating": 3.3,
+    "time": 1774679985.913149
+  },
+  "AMD Ryzen 7 8700G": {
+    "price": 9999,
+    "rating": 3.6,
+    "time": 1774679987.1464765
+  },
+  "AMD Ryzen 5 9600X": {
+    "price": 21299,
+    "rating": 3.0,
+    "time": 1774679988.664302
+  },
+  "AMD Ryzen 7 9700X": {
+    "price": 27999,
+    "rating": 3.0,
+    "time": 1774679990.1424005
+  },
+  "AMD Ryzen 9 9950X": {
+    "price": 55899,
+    "rating": 3.0,
+    "time": 1774679991.8281794
+  },
+  "NVIDIA GTX 1050 Ti": {
+    "price": 3609,
+    "rating": 3.6,
+    "time": 1774679993.4052494
+  },
+  "NVIDIA GTX 1060 6GB": {
+    "price": 3216,
+    "rating": 3.3,
+    "time": 1774681736.8071873
+  },
+  "NVIDIA GTX 1650": {
+    "price": 5800,
+    "rating": 3.3,
+    "time": 1774681738.6269531
+  },
+  "NVIDIA GTX 1660": {
+    "price": 10000,
+    "rating": 3.3,
+    "time": 1774681740.158868
+  },
+  "NVIDIA GTX 1660 Super": {
+    "price": 1410,
+    "rating": 3.3,
+    "time": 1774681741.6010427
+  },
+  "NVIDIA RTX 2060": {
+    "price": 18000,
+    "rating": 3.6,
+    "time": 1774681743.093087
+  },
+  "NVIDIA RTX 2060 Super": {
+    "price": 20000,
+    "rating": 3.3,
+    "time": 1774681744.6124275
+  },
+  "NVIDIA RTX 2070": {
+    "price": 48999,
+    "rating": 3.6,
+    "time": 1774681746.3022134
+  },
+  "NVIDIA RTX 2080 Super": {
+    "price": 16999,
+    "rating": 3.0,
+    "time": 1774681748.4030287
+  },
+  "NVIDIA RTX 3050": {
+    "price": 11983,
+    "rating": 3.3,
+    "time": 1774681749.9010684
+  },
+  "NVIDIA RTX 3060": {
+    "price": 24900,
+    "rating": 3.6,
+    "time": 1774681751.524747
+  },
+  "NVIDIA RTX 3060 Ti": {
+    "price": 27170,
+    "rating": 3.0,
+    "time": 1774681753.0253081
+  },
+  "NVIDIA RTX 3070": {
+    "price": 20999,
+    "rating": 3.0,
+    "time": 1774681754.1270666
+  },
+  "NVIDIA RTX 3070 Ti": {
+    "price": 100000,
+    "rating": 3.3,
+    "time": 1774681755.6293578
+  },
+  "NVIDIA RTX 3080": {
+    "price": 92503,
+    "rating": 3.6,
+    "time": 1774681757.6664224
+  },
+  "NVIDIA RTX 3090": {
+    "price": 34500,
+    "rating": 3.0,
+    "time": 1774681758.900947
+  },
+  "NVIDIA RTX 4060": {
+    "price": 33998,
+    "rating": 3.0,
+    "time": 1774681759.9659636
+  },
+  "NVIDIA RTX 4060 Ti": {
+    "price": 99999,
+    "rating": 3.0,
+    "time": 1774681761.3374534
+  },
+  "NVIDIA RTX 4070": {
+    "price": 29000,
+    "rating": 3.3,
+    "time": 1774681762.5944214
+  },
+  "NVIDIA RTX 4070 Super": {
+    "price": 65999,
+    "rating": 3.3,
+    "time": 1774681763.7389581
+  },
+  "NVIDIA RTX 4080": {
+    "price": 99999,
+    "rating": 3.3,
+    "time": 1774681765.343069
+  },
+  "NVIDIA RTX 4090": {
+    "price": 99999,
+    "rating": 3.0,
+    "time": 1774681766.7808268
+  },
+  "NVIDIA RTX 5060": {
+    "price": 18500,
+    "rating": 3.3,
+    "time": 1774681768.422969
+  },
+  "NVIDIA RTX 5070": {
+    "price": 58000,
+    "rating": 3.0,
+    "time": 1774681769.881232
+  },
+  "NVIDIA RTX 5080": {
+    "price": 107000,
+    "rating": 3.0,
+    "time": 1774681771.189318
+  },
+  "NVIDIA RTX 5090": {
+    "price": 34999,
+    "rating": 3.3,
+    "time": 1774681772.1839075
+  },
+  "AMD RX 550": {
+    "price": 11000,
+    "rating": 3.3,
+    "time": 1774681773.4092078
+  },
+  "AMD RX 560": {
+    "price": 16000,
+    "rating": 3.0,
+    "time": 1774681774.6178374
+  },
+  "AMD RX 570": {
+    "price": 11800,
+    "rating": 3.0,
+    "time": 1774681775.8154428
+  },
+  "AMD RX 580": {
+    "price": 10000,
+    "rating": 3.3,
+    "time": 1774681777.022059
+  },
+  "AMD RX 590": {
+    "price": 11519,
+    "rating": 3.3,
+    "time": 1774681778.706054
+  },
+  "AMD RX 5500 XT": {
+    "price": 29305,
+    "rating": 3.3,
+    "time": 1774681780.882779
+  },
+  "AMD RX 5600 XT": {
+    "price": 13000,
+    "rating": 3.0,
+    "time": 1774681781.9808865
+  },
+  "AMD RX 5700 XT": {
+    "price": 16000,
+    "rating": 3.6,
+    "time": 1774681783.952117
+  },
+  "AMD RX 6500 XT": {
+    "price": 15500,
+    "rating": 3.3,
+    "time": 1774681785.3409357
+  },
+  "AMD RX 6600": {
+    "price": 19599,
+    "rating": 3.3,
+    "time": 1774681787.140862
+  },
+  "AMD RX 6650 XT": {
+    "price": 20000,
+    "rating": 3.6,
+    "time": 1774681788.4027798
+  },
+  "AMD RX 6700 XT": {
+    "price": 25000,
+    "rating": 3.0,
+    "time": 1774681789.6853466
+  },
+  "AMD RX 6750 XT": {
+    "price": 34499,
+    "rating": 3.3,
+    "time": 1774681791.0102127
+  },
+  "AMD RX 6800 XT": {
+    "price": 25000,
+    "rating": 3.3,
+    "time": 1774681792.0850322
+  },
+  "AMD RX 6900 XT": {
+    "price": 44326,
+    "rating": 3.3,
+    "time": 1774681793.1581478
+  },
+  "AMD RX 7600": {
+    "price": 21799,
+    "rating": 3.6,
+    "time": 1774681794.3862786
+  },
+  "AMD RX 7700 XT": {
+    "price": 38999,
+    "rating": 3.6,
+    "time": 1774681795.9979196
+  },
+  "AMD RX 7800 XT": {
+    "price": 45685,
+    "rating": 3.9,
+    "time": 1774681797.7828362
+  },
+  "AMD RX 7900 XT": {
+    "price": 60250,
+    "rating": 3.9,
+    "time": 1774681799.3831446
+  },
+  "AMD RX 7900 XTX": {
+    "price": 79799,
+    "rating": 3.9,
+    "time": 1774681800.443331
+  },
+  "4GB DDR3 RAM": {
+    "price": 1079,
+    "rating": 3.0,
+    "time": 1774681801.9000769
+  },
+  "8GB DDR3 RAM": {
+    "price": 1800,
+    "rating": 3.3,
+    "time": 1774681802.941046
+  },
+  "8GB DDR4 RAM": {
+    "price": 1499,
+    "rating": 3.3,
+    "time": 1774681803.9962742
+  },
+  "16GB DDR4 RAM": {
+    "price": 9730,
+    "rating": 3.3,
+    "time": 1774681805.4672568
+  },
+  "32GB DDR4 RAM": {
+    "price": 3299,
+    "rating": 3.3,
+    "time": 1774681806.8209364
+  },
+  "64GB DDR4 RAM": {
+    "price": 11999,
+    "rating": 3.3,
+    "time": 1774681808.1079423
+  },
+  "8GB DDR4 2666MHz": {
+    "price": 1400,
+    "rating": 3.6,
+    "time": 1774681809.3534863
+  },
+  "8GB DDR4 3200MHz": {
+    "price": 1499,
+    "rating": 3.0,
+    "time": 1774681810.513819
+  },
+  "16GB DDR4 3200MHz": {
+    "price": 2999,
+    "rating": 3.3,
+    "time": 1774681811.780866
+  },
+  "16GB DDR4 3600MHz": {
+    "price": 3989,
+    "rating": 3.9,
+    "time": 1774681814.1348405
+  },
+  "32GB DDR4 3600MHz": {
+    "price": 18990,
+    "rating": 3.3,
+    "time": 1774681815.5318809
+  },
+  "8GB DDR5 RAM": {
+    "price": 8999,
+    "rating": 3.3,
+    "time": 1774681818.1050043
+  },
+  "16GB DDR5 RAM": {
+    "price": 4590,
+    "rating": 3.0,
+    "time": 1774681819.1453984
+  },
+  "32GB DDR5 RAM": {
+    "price": 10510,
+    "rating": 3.6,
+    "time": 1774681820.9247558
+  },
+  "64GB DDR5 RAM": {
+    "price": 30000,
+    "rating": 3.0,
+    "time": 1774681822.5012321
+  },
+  "16GB DDR5 5200MHz": {
+    "price": 18999,
+    "rating": 3.3,
+    "time": 1774681823.7847388
+  },
+  "16GB DDR5 5600MHz": {
+    "price": 6649,
+    "rating": 3.0,
+    "time": 1774681825.3708098
+  },
+  "16GB DDR5 6000MHz": {
+    "price": 10510,
+    "rating": 3.0,
+    "time": 1774681826.4341583
+  },
+  "32GB DDR5 6000MHz": {
+    "price": 10510,
+    "rating": 3.0,
+    "time": 1774681827.8987594
+  },
+  "32GB DDR5 6400MHz": {
+    "price": 14199,
+    "rating": 3.0,
+    "time": 1774681829.1008706
+  },
+  "64GB DDR5 6400MHz": {
+    "price": 18850,
+    "rating": 3.0,
+    "time": 1774681830.0901542
+  },
+  "32GB DDR5 7200MHz": {
+    "price": 2000,
+    "rating": 3.6,
+    "time": 1774681831.2536366
+  },
+  "Corsair 16GB DDR4": {
+    "price": 3600,
+    "rating": 3.3,
+    "time": 1774681832.3210607
+  },
+  "Corsair 32GB DDR5": {
+    "price": 7999,
+    "rating": 3.0,
+    "time": 1774681833.7010462
+  },
+  "G.Skill 16GB DDR4": {
+    "price": 8999,
+    "rating": 3.3,
+    "time": 1774681837.1467838
+  },
+  "G.Skill 32GB DDR5": {
+    "price": 14900,
+    "rating": 3.3,
+    "time": 1774681838.7151067
+  },
+  "Kingston 16GB DDR4": {
+    "price": 2499,
+    "rating": 3.6,
+    "time": 1774681839.7304816
+  },
+  "Kingston 32GB DDR5": {
+    "price": 6199,
+    "rating": 3.3,
+    "time": 1774681841.3486288
+  },
+  "Crucial 16GB DDR4": {
+    "price": 12499,
+    "rating": 3.6,
+    "time": 1774681842.3695767
+  },
+  "Crucial 32GB DDR5": {
+    "price": 8148,
+    "rating": 3.3,
+    "time": 1774681843.6409588
+  },
+  "500GB HDD": {
+    "price": 1250,
+    "rating": 3.3,
+    "time": 1774681845.3722153
+  },
+  "1TB HDD": {
+    "price": 1501,
+    "rating": 3.3,
+    "time": 1774681846.3915803
+  },
+  "2TB HDD": {
+    "price": 1101,
+    "rating": 3.3,
+    "time": 1774681847.464512
+  },
+  "4TB HDD": {
+    "price": 3000,
+    "rating": 3.9,
+    "time": 1774681848.5516987
+  },
+  "256GB SATA SSD": {
+    "price": 1799,
+    "rating": 3.3,
+    "time": 1774681849.5208778
+  },
+  "512GB SATA SSD": {
+    "price": 2417,
+    "rating": 3.3,
+    "time": 1774681850.8087223
+  },
+  "1TB SATA SSD": {
+    "price": 2417,
+    "rating": 3.0,
+    "time": 1774681852.0539727
+  },
+  "2TB SATA SSD": {
+    "price": 2417,
+    "rating": 3.0,
+    "time": 1774681853.2165358
+  },
+  "256GB NVMe SSD": {
+    "price": 1150,
+    "rating": 3.3,
+    "time": 1774681854.6679883
+  },
+  "512GB NVMe SSD": {
+    "price": 1950,
+    "rating": 3.6,
+    "time": 1774681856.1668506
+  },
+  "1TB NVMe SSD": {
+    "price": 3200,
+    "rating": 3.3,
+    "time": 1774681857.5371852
+  },
+  "2TB NVMe SSD": {
+    "price": 10800,
+    "rating": 3.0,
+    "time": 1774681858.6521542
+  },
+  "4TB NVMe SSD": {
+    "price": 3087,
+    "rating": 3.3,
+    "time": 1774681860.0809932
+  },
+  "Samsung 970 EVO Plus 1TB": {
+    "price": 2500,
+    "rating": 3.6,
+    "time": 1774681861.303707
+  },
+  "Samsung 980 Pro 1TB": {
+    "price": 5000,
+    "rating": 3.3,
+    "time": 1774681862.8512216
+  },
+  "Samsung 990 Pro 1TB": {
+    "price": 3999,
+    "rating": 3.3,
+    "time": 1774681863.9487338
+  },
+  "WD Blue 1TB SSD": {
+    "price": 6299,
+    "rating": 3.6,
+    "time": 1774681866.6178436
+  },
+  "WD Black SN850 1TB": {
+    "price": 8500,
+    "rating": 3.3,
+    "time": 1774681868.0610292
+  },
+  "WD Black SN850X 2TB": {
+    "price": 17099,
+    "rating": 3.0,
+    "time": 1774681870.480917
+  },
+  "Crucial P3 1TB": {
+    "price": 3999,
+    "rating": 3.0,
+    "time": 1774681872.109976
+  },
+  "Crucial P5 Plus 1TB": {
+    "price": 5340,
+    "rating": 3.0,
+    "time": 1774681873.1547313
+  },
+  "Crucial T700 Gen5 1TB": {
+    "price": 14499,
+    "rating": 3.0,
+    "time": 1774681874.3068993
+  },
+  "Corsair MP700 Gen5 2TB": {
+    "price": 27250,
+    "rating": 3.3,
+    "time": 1774681875.582836
+  },
+  "Seagate FireCuda 540 Gen5": {
+    "price": 20499,
+    "rating": 3.3,
+    "time": 1774681877.418022
+  }
+}

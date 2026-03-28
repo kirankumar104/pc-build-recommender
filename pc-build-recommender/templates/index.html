@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PC Build Recommender</title>
+
+<style>
+/* =========================================================
+   🔥 AGGRESSIVE GAMING UI — SINGLE FILE — NO EXTERNAL ASSETS
+   ========================================================= */
+
+:root{
+  --bg1:#070711;
+  --bg2:#0b1226;
+  --glass: rgba(12, 18, 38, .68);
+  --glass2: rgba(2, 6, 23, .72);
+  --border: rgba(148,163,184,.18);
+  --border2: rgba(56,189,248,.32);
+  --txt:#ffffff;
+  --muted:#94a3b8;
+  --brand:#38bdf8;
+  --brand2:#22d3ee;
+  --purple:#a78bfa;
+  --warn:#fb7185;
+  --ok:#22c55e;
+  --shadow: 0 26px 80px rgba(0,0,0,.55);
+  --radius: 22px;
+  --radius2: 16px;
+}
+
+*{box-sizing:border-box;}
+html,body{height:100%;}
+body{
+  margin:0;
+  font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  color:var(--txt);
+  overflow-x:hidden;
+
+  /* Animated aggressive background */
+  background:
+    radial-gradient(1200px 720px at 15% 10%, rgba(34,211,238,.18), transparent 62%),
+    radial-gradient(900px 620px at 85% 14%, rgba(167,139,250,.20), transparent 60%),
+    radial-gradient(900px 700px at 50% 120%, rgba(56,189,248,.12), transparent 55%),
+    linear-gradient(135deg, var(--bg1), var(--bg2));
+}
+
+.bgNoise{
+  position: fixed;
+  inset:0;
+  pointer-events:none;
+  opacity:.06;
+  mix-blend-mode: overlay;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(255,255,255,.08) 0px, rgba(255,255,255,.08) 1px, transparent 2px, transparent 6px),
+    repeating-linear-gradient(90deg, rgba(255,255,255,.06) 0px, rgba(255,255,255,.06) 1px, transparent 2px, transparent 7px);
+  animation: noiseMove 8s linear infinite;
+}
+@keyframes noiseMove{
+  0%{transform:translate(0,0)}
+  100%{transform:translate(-20px, 12px)}
+}
+
+/* page container */
+.wrapper{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  padding: clamp(12px, 2vw, 24px);
+}
+.container{
+  width:min(1180px, 100%);
+  border-radius: var(--radius);
+  background: rgba(15,23,42,.72);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  padding: clamp(14px, 2vw, 22px);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  position: relative;
+  overflow:hidden;
+}
+
+/* neon frame glow */
+.container::before{
+  content:"";
+  position:absolute;
+  inset:-2px;
+  border-radius: calc(var(--radius) + 2px);
+  background: linear-gradient(135deg, rgba(34,211,238,.25), rgba(167,139,250,.22), rgba(56,189,248,.14));
+  filter: blur(18px);
+  opacity:.35;
+  z-index:0;
+}
+.container > *{position:relative; z-index:1;}
+
+/* navbar */
+.navbar{
+  position: sticky;
+  top: 12px;
+  z-index: 99;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  background: rgba(2,6,23,.88);
+  border: 1px solid rgba(30,41,59,.92);
+  box-shadow: 0 18px 45px rgba(0,0,0,.45);
+}
+
+.brand{
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+}
+.brand .title{
+  font-weight: 1000;
+  letter-spacing:.2px;
+  font-size: 15px;
+  color: var(--brand);
+  text-transform: uppercase;
+}
+.brand .tag{
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.hamburger{
+  display:none;
+  border:1px solid rgba(30,41,59,.92);
+  background: rgba(15,23,42,.35);
+  color:#e5e7eb;
+  padding: 10px 12px;
+  border-radius: 14px;
+  cursor:pointer;
+  font-weight: 1000;
+}
+
+.navlinks{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:center;
+}
+.navlinks button{
+  border:1px solid rgba(30,41,59,.92);
+  background: rgba(15,23,42,.35);
+  color:#e5e7eb;
+  padding: 9px 12px;
+  border-radius: 14px;
+  font-size: 13px;
+  cursor:pointer;
+  transition:.15s ease;
+  white-space:nowrap;
+}
+.navlinks button:hover{
+  border-color: rgba(56,189,248,.62);
+  transform: translateY(-1px);
+  color: var(--brand);
+}
+.navlinks button.active{
+  border-color: rgba(34,211,238,.85);
+  box-shadow: 0 12px 30px rgba(34,211,238,.16);
+  color: var(--brand2);
+}
+
+/* profile */
+.profile{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  justify-content:flex-end;
+}
+.profile img{
+  width:38px;height:38px;border-radius:999px;
+  border:1px solid rgba(30,41,59,.92);
+}
+.profile .meta{line-height:1.15;font-size:12px;}
+.profile .name{font-weight:1000;}
+.profile .email{font-size:11px;color:var(--muted);}
+.profile a.logout{
+  display:inline-block;margin-top:4px;text-decoration:none;
+  font-weight:1000;color: var(--warn);
+}
+.loginBtn{
+  text-decoration:none;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border:1px solid rgba(30,41,59,.92);
+  background: rgba(15,23,42,.35);
+  color:#e5e7eb;
+  font-weight: 1000;
+}
+.loginBtn:hover{border-color: rgba(56,189,248,.62); color: var(--brand);}
+
+/* sections */
+.section{
+  display:none;
+  margin-top: 16px;
+  opacity:0;
+  transform: translateY(10px);
+  transition: opacity .25s ease, transform .25s ease;
+}
+.section.active{display:block;opacity:1;transform: translateY(0);}
+.sectionTitle{
+  font-size: 18px;
+  font-weight: 1000;
+  margin: 0 0 12px 0;
+  color: var(--brand);
+}
+
+/* hero */
+.hero{
+  margin-top: 14px;
+  border-radius: var(--radius);
+  border: 1px solid rgba(30,41,59,.92);
+  padding: clamp(14px, 2vw, 24px);
+  background:
+    radial-gradient(900px 320px at 20% 0%, rgba(56,189,248,.23), transparent 60%),
+    radial-gradient(900px 320px at 80% 0%, rgba(167,139,250,.19), transparent 60%),
+    linear-gradient(135deg, rgba(2,6,23,.88), rgba(15,23,42,.70));
+  overflow:hidden;
+  position:relative;
+}
+.hero::after{
+  content:"";
+  position:absolute;
+  inset:-40px;
+  background:
+    conic-gradient(from 180deg,
+      rgba(34,211,238,.18),
+      rgba(167,139,250,.14),
+      rgba(56,189,248,.18),
+      rgba(34,211,238,.18));
+  opacity:.25;
+  filter: blur(40px);
+  animation: spinGlow 10s linear infinite;
+}
+@keyframes spinGlow{to{transform: rotate(360deg)}}
+.hero > *{position:relative; z-index:1;}
+
+.heroGrid{
+  display:grid;
+  grid-template-columns: 1.12fr .88fr;
+  gap: 14px;
+  align-items:center;
+}
+.hero h1{
+  margin:0 0 8px 0;
+  font-size: clamp(24px, 2.6vw, 38px);
+  letter-spacing:.2px;
+}
+.hero p{
+  margin:0;
+  color:#cbd5e1;
+  line-height:1.68;
+  font-size: clamp(13px, 1.1vw, 15.5px);
+}
+.heroActions{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top: 14px;
+}
+
+/* buttons */
+.primary, .secondary{
+  border:none;
+  padding: 12px 14px;
+  border-radius: 16px;
+  font-weight:1000;
+  cursor:pointer;
+  font-size: 14px;
+  transition:.15s ease;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  text-decoration:none;
+  user-select:none;
+}
+.primary{
+  background: linear-gradient(135deg, var(--brand2), var(--brand));
+  color:#020617;
+  box-shadow: 0 18px 45px rgba(34,211,238,.18);
+}
+.secondary{
+  background: rgba(15,23,42,.30);
+  border:1px solid rgba(30,41,59,.92);
+  color:#e5e7eb;
+}
+.primary:hover,.secondary:hover{transform: translateY(-1px); opacity:.97;}
+.primary:active,.secondary:active{transform: translateY(0px);}
+
+/* blocks */
+.block{
+  border-radius: var(--radius);
+  border: 1px solid rgba(30,41,59,.92);
+  background: rgba(2,6,23,.72);
+  padding: clamp(14px, 2vw, 18px);
+  margin-bottom: 12px;
+}
+
+/* inputs */
+label{display:block;margin:0 0 7px 0;font-size:13px;color:#e2e8f0;}
+input,select,textarea{
+  width:100%;
+  padding: 12px 12px;
+  border-radius: 16px;
+  border:1px solid rgba(30,41,59,.92);
+  background: rgba(15,23,42,.58);
+  color:#fff;
+  outline:none;
+  font-size: 14px;
+}
+input:focus,select:focus,textarea:focus{border-color: rgba(56,189,248,.70);}
+textarea{min-height:110px;resize:vertical;}
+
+.action{
+  width:100%;
+  border:none;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--brand2), var(--brand));
+  color:#020617;
+  font-weight:1000;
+  font-size:14px;
+  cursor:pointer;
+  transition:.15s ease;
+}
+.action:hover{transform: translateY(-1px); opacity:.97;}
+
+/* grid helpers */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.smallNote{font-size:12px;color:var(--muted);}
+
+/* ============== FAKE 3D SHOWCASE ============== */
+.showcase{
+  border-radius: var(--radius);
+  border: 1px solid rgba(30,41,59,.92);
+  background: rgba(2,6,23,.62);
+  padding: 14px;
+  position:relative;
+  overflow:hidden;
+}
+.showcase::before{
+  content:"";
+  position:absolute;
+  inset:-120px;
+  background: conic-gradient(
+    rgba(34,211,238,.22),
+    rgba(167,139,250,.16),
+    rgba(56,189,248,.22),
+    rgba(34,211,238,.22)
+  );
+  filter: blur(50px);
+  opacity:.45;
+  animation: spinGlow 12s linear infinite;
+}
+.showcase > *{position:relative; z-index:1;}
+
+.showcaseTitle{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom: 10px;
+}
+.showcaseTitle b{
+  font-weight:1000;
+  color: #e2e8f0;
+  letter-spacing:.3px;
+}
+.chip{
+  font-size:11px;
+  font-weight:1000;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(30,41,59,.92);
+  background: rgba(2,6,23,.52);
+  color: var(--brand2);
+}
+
+/* 3D cards */
+.hwGrid{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.hw3d{
+  border-radius: 18px;
+  border: 1px solid rgba(30,41,59,.92);
+  background: rgba(2,6,23,.60);
+  padding: 14px;
+  position:relative;
+  overflow:hidden;
+  transform-style: preserve-3d;
+  perspective: 900px;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.hw3d:hover{
+  transform: translateY(-2px) rotateX(4deg) rotateY(-4deg);
+  box-shadow: 0 24px 70px rgba(0,0,0,.55);
+}
+
+/* GPU 3D Block */
+.hw3d .hwTop{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:10px;
+}
+.hw3d .hwName{
+  font-weight: 1000;
+  font-size: 14px;
+  color: var(--brand);
+  text-transform: uppercase;
+}
+.hw3d .hwSub{
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+/* 3D pseudo model using CSS */
+.model3d{
+  margin-top: 12px;
+  height: 140px;
+  border-radius: 16px;
+  border: 1px solid rgba(30,41,59,.92);
+  background:
+    radial-gradient(120px 80px at 20% 30%, rgba(34,211,238,.25), transparent 60%),
+    radial-gradient(140px 90px at 80% 35%, rgba(167,139,250,.20), transparent 60%),
+    linear-gradient(135deg, rgba(15,23,42,.55), rgba(2,6,23,.55));
+  position:relative;
+  overflow:hidden;
+  transform: translateZ(25px);
+}
+
+/* hardware "shape" */
+.shape{
+  position:absolute;
+  left: 12px;
+  top: 18px;
+  width: calc(100% - 24px);
+  height: calc(100% - 36px);
+  border-radius: 14px;
+  background:
+    linear-gradient(135deg, rgba(56,189,248,.18), rgba(167,139,250,.12)),
+    repeating-linear-gradient(90deg, rgba(255,255,255,.06) 0 2px, transparent 2px 10px);
+  border: 1px solid rgba(56,189,248,.26);
+  box-shadow:
+    inset 0 0 0 1px rgba(255,255,255,.06),
+    0 18px 50px rgba(0,0,0,.45);
+  transform: rotateX(14deg) rotateY(-16deg);
+}
+
+/* fan circles */
+.fan{
+  position:absolute;
+  top: 48px;
+  width: 44px; height: 44px;
+  border-radius: 999px;
+  border: 1px solid rgba(226,232,240,.28);
+  background:
+    conic-gradient(from 0deg,
+      rgba(34,211,238,.65),
+      rgba(167,139,250,.55),
+      rgba(56,189,248,.65),
+      rgba(34,211,238,.65));
+  filter: drop-shadow(0 10px 18px rgba(0,0,0,.45));
+  animation: fanSpin 2.2s linear infinite;
+}
+@keyframes fanSpin{to{transform: rotate(360deg)}}
+.f1{left: 26px;}
+.f2{left: 78px;}
+.f3{left: 130px;}
+
+.lines{
+  position:absolute;
+  inset:0;
+  background:
+    linear-gradient(90deg, rgba(34,211,238,.18), transparent 30%),
+    linear-gradient(270deg, rgba(167,139,250,.16), transparent 30%);
+  opacity:.35;
+  mix-blend-mode: screen;
+}
+
+/* kpis below hero */
+.kpiCard{
+  border-radius: var(--radius);
+  border: 1px solid rgba(30,41,59,.92);
+  background: rgba(2,6,23,.62);
+  padding: 14px;
+}
+.kpis{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap:10px;
+}
+.kpi{
+  border-radius: 16px;
+  border: 1px solid rgba(30,41,59,.92);
+  background: rgba(15,23,42,.35);
+  padding: 10px 12px;
+}
+.kpi .big{font-size:16px;font-weight:1000;color: var(--brand);}
+.kpi .small{font-size:11px;color: var(--muted);}
+
+/* recommendations */
+.results{margin-top:12px;}
+.card{
+  border-radius: var(--radius);
+  padding: 14px;
+  margin-bottom: 12px;
+  border:1px solid rgba(30,41,59,.92);
+  background:
+    radial-gradient(650px 220px at 30% 0%, rgba(56,189,248,.12), transparent 60%),
+    linear-gradient(135deg, rgba(15,23,42,.70), rgba(2,6,23,.55));
+}
+.cardHead{
+  display:flex;
+  gap:12px;
+  align-items:flex-start;
+  justify-content:space-between;
+  flex-wrap:wrap;
+}
+.card h3{margin:0;font-size: 15px;color: var(--brand);font-weight: 1000;}
+.badges{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;}
+.badge{
+  padding: 6px 10px;
+  font-size: 11px;
+  border-radius: 999px;
+  border:1px solid rgba(30,41,59,.92);
+  background: rgba(2,6,23,.50);
+  color:#e5e7eb;
+}
+.badge.price{color: var(--brand2); font-weight:1000;}
+.badge.rating{color: #facc15; font-weight:1000;}
+.compGrid{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap:10px;
+  margin-top: 10px;
+}
+.comp{
+  border:1px solid rgba(30,41,59,.92);
+  border-radius: 16px;
+  padding: 10px 12px;
+  background: rgba(2,6,23,.35);
+}
+.comp b{color:#e5e7eb;}
+.comp span{color:#cbd5e1;}
+
+.buyLinks{
+  margin-top: 12px;
+  display:grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap:8px;
+}
+.buyLinks a{
+  text-align:center;
+  text-decoration:none;
+  padding: 10px 10px;
+  border-radius: 16px;
+  font-size: 12px;
+  font-weight: 1000;
+  color:#020617;
+  background: linear-gradient(135deg, rgba(167,139,250,1), rgba(56,189,248,1));
+  transition:.15s ease;
+}
+.buyLinks a:hover{transform: translateY(-1px); opacity:.98;}
+.buyLinks a.disabled{pointer-events:none; opacity:.35;}
+
+.explanation{
+  margin-top:12px;
+  padding-top:10px;
+  border-top: 1px dashed rgba(30,41,59,.92);
+  color:#cbd5f5;
+  font-size: 13px;
+  line-height:1.6;
+}
+
+/* iframe */
+iframe{
+  max-width:100%;
+  border:1px solid rgba(30,41,59,.92);
+  border-radius: 18px;
+  background:#fff;
+}
+
+/* footer */
+.footer{
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(30,41,59,.92);
+  text-align:center;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* status */
+.success{color:var(--ok); font-weight:1000;}
+.error{color:var(--warn); font-weight:1000;}
+
+/* back-to-top */
+.toTop{
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 120;
+  opacity:0;
+  pointer-events:none;
+  transform: translateY(10px);
+  transition: .2s ease;
+}
+.toTop.show{opacity:1;pointer-events:auto;transform: translateY(0);}
+.toTop button{
+  border:none;
+  cursor:pointer;
+  padding: 12px 14px;
+  border-radius: 999px;
+  font-weight:1000;
+  color:#020617;
+  background: linear-gradient(135deg, var(--brand2), var(--brand));
+  box-shadow: 0 16px 40px rgba(0,0,0,.45);
+}
+
+/* responsive */
+@media (max-width: 880px){
+  .heroGrid{grid-template-columns:1fr;}
+}
+@media (max-width: 780px){
+  .hamburger{display:inline-flex;}
+  .navlinks{
+    position:absolute;
+    left: 12px;
+    right: 12px;
+    top: 66px;
+    display:none;
+    padding: 12px;
+    border-radius: var(--radius);
+    background: rgba(2,6,23,.96);
+    border:1px solid rgba(30,41,59,.92);
+    box-shadow: 0 18px 55px rgba(0,0,0,.55);
+    justify-content:flex-start;
+  }
+  .navlinks.open{display:flex;}
+  .grid2{grid-template-columns:1fr;}
+  .compGrid{grid-template-columns:1fr;}
+  .buyLinks{grid-template-columns: 1fr 1fr;}
+  .profile img{display:none;}
+  .hwGrid{grid-template-columns:1fr;}
+}
+@media (max-width: 420px){
+  .kpis{grid-template-columns:1fr;}
+  .buyLinks{grid-template-columns:1fr;}
+}
+
+/* TV / very large */
+@media (min-width: 1600px){
+  .container{width:min(1350px, 100%);}
+  .brand .title{font-size:18px;}
+  .hero h1{font-size:42px;}
+}
+</style>
+</head>
+
+<body>
+<div class="bgNoise"></div>
+
+<div class="wrapper">
+<div class="container">
+
+  <!-- NAVBAR -->
+  <div class="navbar">
+    <div class="brand">
+      <div class="title">PC Build Recommender</div>
+      <div class="tag">Real-time pricing • AI explanations • Buy links</div>
+    </div>
+
+    <button class="hamburger" onclick="toggleNav()">☰ Menu</button>
+
+    <div class="navlinks" id="navlinks">
+      <button data-tab="home" onclick="showSection('home')">Home</button>
+      <button data-tab="about" onclick="showSection('about')">About</button>
+      <button data-tab="recommend" onclick="showSection('recommend')">Recommendations</button>
+      <button data-tab="custom" onclick="showSection('custom')">Custom Build</button>
+      <button data-tab="contact" onclick="showSection('contact')">Contact</button>
+    </div>
+
+    <div class="profile">
+      {% if logged_in %}
+        <img src="{{ user.picture }}" alt="User" />
+        <div class="meta">
+          <div class="name">{{ user.name }}</div>
+          <div class="email">{{ user.email }}</div>
+          <a href="/logout" class="logout">Logout</a>
+        </div>
+      {% else %}
+        <a href="/login/google" class="loginBtn">Login</a>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- HOME -->
+  <div id="home" class="section active">
+    <div class="hero">
+      <div class="heroGrid">
+
+        <div>
+          <h1>Smart PC Recommendations 🚀</h1>
+          <p>
+            Generate top 3 optimized PC builds within your budget using real-time prices, ratings,
+            buy links and AI explanation. Fully adaptive for Phone / Tablet / Laptop / Desktop / TV.
+          </p>
+
+          <div class="heroActions">
+            {% if not logged_in %}
+              <a class="primary" href="/login/google">Continue with Google</a>
+            {% else %}
+              <button class="primary" onclick="showSection('recommend')">Go to Recommendations</button>
+            {% endif %}
+            <button class="secondary" onclick="showSection('about')">Learn About Project</button>
+          </div>
+
+          <div style="margin-top:14px;color:var(--muted);font-size:12px;line-height:1.8;">
+            ⚡ Built for Final Year Engineering Project<br>
+            ⚡ Supports 2018–2026 components database
+          </div>
+        </div>
+
+        <div>
+          <!-- KPI + fake 3D -->
+          <div class="kpiCard">
+            <div class="kpis">
+              <div class="kpi"><div class="big">Top 3</div><div class="small">Build recommendations</div></div>
+              <div class="kpi"><div class="big">Real-time</div><div class="small">Prices & ratings</div></div>
+              <div class="kpi"><div class="big">Buy Links</div><div class="small">Amazon/Flipkart</div></div>
+              <div class="kpi"><div class="big">AI</div><div class="small">Explanation per build</div></div>
+            </div>
+
+            <!-- 3D showcase - pure CSS -->
+            <div class="showcase" style="margin-top:12px;">
+              <div class="showcaseTitle">
+                <b>HARDWARE SHOWCASE</b>
+                <span class="chip">3D STYLE</span>
+              </div>
+
+              <div class="hwGrid">
+                <div class="hw3d">
+                  <div class="hwTop">
+                    <div>
+                      <div class="hwName">GPU Core</div>
+                      <div class="hwSub">Turbo Fans • RGB Heatpipes</div>
+                    </div>
+                    <span class="chip">RTX</span>
+                  </div>
+
+                  <div class="model3d">
+                    <div class="shape"></div>
+                    <div class="fan f1"></div>
+                    <div class="fan f2"></div>
+                    <div class="fan f3"></div>
+                    <div class="lines"></div>
+                  </div>
+
+                  <div style="margin-top:10px;color:var(--muted);font-size:12px;line-height:1.7;">
+                    Aggressive gaming style UI using pure CSS 3D effects.
+                  </div>
+                </div>
+
+                <div class="hw3d">
+                  <div class="hwTop">
+                    <div>
+                      <div class="hwName">CPU Power</div>
+                      <div class="hwSub">High Clock • Efficient Boost</div>
+                    </div>
+                    <span class="chip">ZEN</span>
+                  </div>
+
+                  <div class="model3d">
+                    <div class="shape" style="transform: rotateX(18deg) rotateY(12deg);"></div>
+                    <div class="lines"></div>
+                  </div>
+
+                  <div style="margin-top:10px;color:var(--muted);font-size:12px;line-height:1.7;">
+                    Feels like a hardware e-commerce gaming website.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="sectionTitle">Features</div>
+      <div class="grid2">
+        <div class="block" style="margin:0;background:rgba(2,6,23,.48);">
+          <b>Recommendation System</b><br>
+          <span class="smallNote">Hybrid engine matches budget & category.</span>
+        </div>
+        <div class="block" style="margin:0;background:rgba(2,6,23,.48);">
+          <b>Real-time Integration</b><br>
+          <span class="smallNote">Serper API fetches price, rating & buy links.</span>
+        </div>
+        <div class="block" style="margin:0;background:rgba(2,6,23,.48);">
+          <b>Explainable AI</b><br>
+          <span class="smallNote">Gemini explains why each build is recommended.</span>
+        </div>
+        <div class="block" style="margin:0;background:rgba(2,6,23,.48);">
+          <b>Custom Build Support</b><br>
+          <span class="smallNote">Google Form request + confirmation email.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <div id="about" class="section">
+    <div class="block">
+      <div class="sectionTitle">About This Project</div>
+      <p style="margin:0;color:#dbeafe;opacity:.92;line-height:1.75;">
+        This project recommends optimal PC builds based on budget and usage category.
+        It integrates real-time prices and ratings using Serper API, provides buy links,
+        and generates explainable AI reasoning using Gemini.
+      </p>
+      <div style="margin-top:14px;" class="grid2">
+        <div class="comp"><b>Frontend:</b> <span>HTML, CSS, JS</span></div>
+        <div class="comp"><b>Backend:</b> <span>Flask Python</span></div>
+        <div class="comp"><b>Serper API:</b> <span>Prices, ratings, buy links</span></div>
+        <div class="comp"><b>Gemini API:</b> <span>AI explanation</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RECOMMEND -->
+  <div id="recommend" class="section">
+    {% if not logged_in %}
+      <div class="block">
+        <div class="sectionTitle">Login Required</div>
+        <p class="smallNote">Please login with Google to access recommendations.</p>
+        <a class="primary" href="/login/google">Login with Google</a>
+      </div>
+    {% else %}
+      <div class="block">
+        <div class="sectionTitle">Get Recommendations</div>
+
+        <div class="grid2">
+          <div>
+            <label for="budget">Budget (₹)</label>
+            <input id="budget" type="number" placeholder="Enter budget (ex: 65000)" />
+          </div>
+          <div>
+            <label for="category">Usage Category</label>
+            <select id="category">
+              <option value="gaming">Gaming</option>
+              <option value="video_editing">Video Editing</option>
+              <option value="education">Education</option>
+              <option value="professional">Professional</option>
+            </select>
+          </div>
+        </div>
+
+        <button class="action" onclick="recommend()">Recommend PC</button>
+        <div class="results" id="results"></div>
+      </div>
+    {% endif %}
+  </div>
+
+  <!-- CUSTOM BUILD -->
+  <div id="custom" class="section">
+    <div class="block">
+      <div class="sectionTitle">Custom PC Build Request</div>
+      <p class="smallNote">Fill the Google Form below and we will contact you.</p>
+
+      {% if google_form_embed_url %}
+        <iframe
+          src="{{ google_form_embed_url }}"
+          width="100%" height="820"
+          frameborder="0"
+          marginheight="0"
+          marginwidth="0">
+        </iframe>
+      {% else %}
+        <p class="smallNote">Google Form embed URL not configured in .env.</p>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <div id="contact" class="section">
+    <div class="block">
+      <div class="sectionTitle">Contact / Queries</div>
+      <p class="smallNote">Submit your query — you will receive a confirmation email.</p>
+
+      <div class="grid2">
+        <div>
+          <label>Name</label>
+          <input id="q_name" placeholder="Your name" value="{% if logged_in %}{{ user.name }}{% endif %}">
+        </div>
+        <div>
+          <label>Email</label>
+          <input id="q_email" placeholder="Your email" value="{% if logged_in %}{{ user.email }}{% endif %}">
+        </div>
+      </div>
+
+      <label>Subject</label>
+      <input id="q_subject" placeholder="Subject (ex: Need gaming build)">
+
+      <label>Message</label>
+      <textarea id="q_message" placeholder="Write your query here..."></textarea>
+
+      <button class="action" onclick="sendQuery()">Send Query</button>
+      <div id="queryStatus" class="smallNote" style="margin-top:10px;"></div>
+
+      <div class="footer">
+        <div><b>PC Build Recommender</b> • 2018–2026 Components • Real-time Recommendation System</div>
+        <div style="margin-top:6px;">Made for Final Year Engineering Project</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- Back to top -->
+<div class="toTop" id="toTop">
+  <button onclick="scrollToTop()">↑</button>
+</div>
+
+<script>
+function toggleNav(){
+  document.getElementById("navlinks").classList.toggle("open");
+}
+function closeNav(){
+  document.getElementById("navlinks").classList.remove("open");
+}
+function setActiveTab(id){
+  document.querySelectorAll(".navlinks button").forEach(b => b.classList.remove("active"));
+  const btn = document.querySelector(`.navlinks button[data-tab="${id}"]`);
+  if(btn) btn.classList.add("active");
+}
+function showSection(id){
+  document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  setActiveTab(id);
+  closeNav();
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+setActiveTab("home");
+
+function safeLink(url){
+  if(!url || url.trim()==="") return null;
+  return url;
+}
+
+function recommend(){
+  const budget = document.getElementById("budget").value;
+  const category = document.getElementById("category").value;
+
+  if(!budget || budget <= 0){
+    alert("Please enter a valid budget");
+    return;
+  }
+
+  const results = document.getElementById("results");
+  results.innerHTML = "<p style='opacity:0.85;'>⏳ Generating recommendations...</p>";
+
+  fetch("/recommend", {
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({budget, category})
+  })
+  .then(res => res.json())
+  .then(data => {
+    results.innerHTML = "";
+    if(!data || data.length === 0){
+      results.innerHTML = "<p style='color:var(--muted)'>No builds found for this budget.</p>";
+      return;
+    }
+
+    data.forEach((build, index) => {
+      const cpuLink = safeLink(build.links?.cpu);
+      const gpuLink = safeLink(build.links?.gpu);
+      const ramLink = safeLink(build.links?.ram);
+      const storageLink = safeLink(build.links?.storage);
+
+      results.innerHTML += `
+        <div class="card">
+          <div class="cardHead">
+            <h3>#${index+1} ${build.cpu}</h3>
+            <div class="badges">
+              <span class="badge price">₹${Number(build.price).toLocaleString("en-IN")}</span>
+              <span class="badge rating">⭐ ${build.rating}</span>
+            </div>
+          </div>
+
+          <div class="compGrid">
+            <div class="comp"><b>GPU:</b> <span>${build.gpu}</span></div>
+            <div class="comp"><b>RAM:</b> <span>${build.ram}</span></div>
+            <div class="comp"><b>Storage:</b> <span>${build.storage}</span></div>
+            <div class="comp"><b>Mode:</b> <span>${category}</span></div>
+          </div>
+
+          <div class="buyLinks">
+            <a href="${cpuLink || '#'}" target="_blank" class="${cpuLink ? '' : 'disabled'}">Buy CPU</a>
+            <a href="${gpuLink || '#'}" target="_blank" class="${gpuLink ? '' : 'disabled'}">Buy GPU</a>
+            <a href="${ramLink || '#'}" target="_blank" class="${ramLink ? '' : 'disabled'}">Buy RAM</a>
+            <a href="${storageLink || '#'}" target="_blank" class="${storageLink ? '' : 'disabled'}">Buy Storage</a>
+          </div>
+
+          <div class="explanation">
+            <b>AI Explanation:</b><br>
+            ${build.explanation || "Explanation unavailable."}
+          </div>
+        </div>
+      `;
+    });
+  })
+  .catch(() => alert("Server error. Please try again."));
+}
+
+function sendQuery(){
+  const name = document.getElementById("q_name").value.trim();
+  const email = document.getElementById("q_email").value.trim();
+  const subject = document.getElementById("q_subject").value.trim();
+  const message = document.getElementById("q_message").value.trim();
+  const status = document.getElementById("queryStatus");
+  status.innerHTML = "⏳ Sending...";
+
+  if(!email || !message){
+    status.innerHTML = "<span class='error'>❌ Email and message are required.</span>";
+    return;
+  }
+
+  fetch("/send-query", {
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({name,email,subject,message})
+  })
+  .then(res => res.json())
+  .then(data => {
+    if(data.success){
+      status.innerHTML = "<span class='success'>✅ Query sent! Confirmation email will arrive soon.</span>";
+      document.getElementById("q_subject").value = "";
+      document.getElementById("q_message").value = "";
+    }else{
+      status.innerHTML = "<span class='error'>❌ Failed to send query. Try again.</span>";
+    }
+  })
+  .catch(() => status.innerHTML = "<span class='error'>❌ Server error while sending query.</span>");
+}
+
+/* back-to-top button */
+const toTop = document.getElementById("toTop");
+window.addEventListener("scroll", () => {
+  if(window.scrollY > 550) toTop.classList.add("show");
+  else toTop.classList.remove("show");
+});
+function scrollToTop(){
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+</script>
+
+</body>
+</html>
